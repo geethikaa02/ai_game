@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Oracle's Hunt - Halloween Word Quest</title>
+    <!-- MODIFIED LINK to point to the 'static' folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <div class="screen" id="welcome-screen">
+            <div class="welcome-content">
+                <h1 class="main-title">🔮 THE ORACLE'S HUNT 🔮</h1>
+                <p class="subtitle">✨ Enter Your Name to Begin the Mystical Quest ✨</p>
+                <input type="text" id="player-name" class="name-input" placeholder="Your name..." maxlength="20">
+                <button class="glow-btn primary" id="begin-btn">BEGIN THE HUNT</button>
+            </div>
+        </div>
+
+        <div class="screen hidden" id="difficulty-screen">
+            <h2 class="screen-title">🌟 Choose Your Path 🌟</h2>
+            <div class="difficulty-cards">
+                <div class="difficulty-card easy" data-difficulty="easy">
+                    <div class="card-icon">🔮</div>
+                    <h3>APPRENTICE'S TRIAL</h3>
+                    <p>10x10 Grid | 6 Riddles</p>
+                    <div class="card-desc">Begin your mystical journey</div>
+                </div>
+                <div class="difficulty-card medium" data-difficulty="medium">
+                    <div class="card-icon">🧙‍♀️</div>
+                    <h3>SORCERER'S CHALLENGE</h3>
+                    <p>12x12 Grid | 9 Riddles</p>
+                    <div class="card-desc">Test your magical prowess</div>
+                </div>
+                <div class="difficulty-card hard" data-difficulty="hard">
+                    <div class="card-icon">🏰</div>
+                    <h3>ARCHMAGE'S LEGACY</h3>
+                    <p>15x15 Grid | 12 Riddles</p>
+                    <div class="card-desc">Master the ancient arts</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen hidden" id="game-screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <span id="player-display">Player</span> | 💎 <span id="diamond-count">25</span>
+                </div>
+            </div>
+            <div class="game-layout">
+                <div class="riddles-panel">
+                    <h3>📜 Ancient Riddles 📜</h3>
+                    <div class="riddles-list" id="riddles-list"></div>
+                    <button class="glow-btn oracle" id="oracle-btn">🔮 Consult the Oracle (💎 5)</button>
+                </div>
+                <div class="grid-panel">
+                    <div class="word-grid" id="word-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen hidden" id="victory-screen">
+            <div class="victory-content">
+                <h1 class="victory-title">🏆 THE VICTOR'S SPOILS! 🏆</h1>
+                <div class="treasure-animation">
+                    <div class="treasure-chest">📦</div>
+                    <div class="treasure-reward">+50 💎</div>
+                </div>
+                <p class="victory-message">The Oracle smiles upon your wisdom!</p>
+                <div class="victory-buttons">
+                    <button class="glow-btn primary" id="play-again-btn">🔮 Challenge the Oracle Again</button>
+                    <button class="glow-btn secondary" id="return-portal-btn">🌟 Return to Portal</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal hidden" id="oracle-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🔮 The Oracle's Gaze</h3>
+                    <button class="close-btn" id="close-oracle">×</button>
+                </div>
+                <div class="oracle-status" id="oracle-status">Consulting the spectral realm...</div>
+                <div class="oracle-chat" id="oracle-chat"></div>
+                <div class="riddle-selector">
+                    <select id="riddle-select">
+                        <option value="">Select a riddle for guidance...</option>
+                    </select>
+                    <button id="ask-oracle" class="glow-btn oracle">🌟 Seek Wisdom</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODIFIED SCRIPT TAG to point to the 'static' folder -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
